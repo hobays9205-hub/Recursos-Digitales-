@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXPLORANDO MI ENTORNO</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #9be2fe, #67d1fb, #b2f7ef);
+      color: #222;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #1f8a70, #88d498);
+      color: #fff;
+      padding: 25px 0;
+      font-size: 2.5em;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    nav {
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 15px;
+      border-bottom: 4px solid #1f8a70;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1f8a70;
+      font-weight: 600;
+      font-size: 1.1em;
+      padding: 10px 15px;
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #dff8eb;
+    }
+
+    section { padding: 40px 20px; }
+
+    h2 { color: #155b47; font-size: 1.9em; margin-bottom: 15px; }
+
+    p { font-size: 1.1em; max-width: 850px; margin: 0 auto 30px; line-height: 1.6; }
+
+    .categorias {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .categoria {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 290px;
+      padding: 25px;
+      transition: transform 0.3s;
+    }
+
+    .categoria:hover { transform: translateY(-5px); }
+
+    .botones { margin-top: 20px; }
+
+    button {
+      background-color: #1f8a70;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1em;
+      margin: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover { background-color: #155b47; }
+
+    input[type="text"], textarea, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 80%;
+      margin: 10px 0;
+      font-family: inherit;
+    }
+
+    .rating span {
+      font-size: 1.5em;
+      cursor: pointer;
+      color: #ccc;
+    }
+    .rating span:hover, .rating span.active { color: gold; }
+
+    footer {
+      background-color: #155b47;
+      color: white;
+      padding: 25px;
+      font-size: 1em;
+      line-height: 1.5;
+    }
+
+    footer span { font-weight: 600; color: #9be2fe; }
+  </style>
+</head>
+<body>
+
+  <header>🌿 EXPLORANDO MI ENTORNO 🌎</header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#videos">Videos</a>
+    <a href="#biblioteca">Biblioteca</a>
+    <a href="#retro">Retroalimentación</a>
+  </nav>
+
+  <section id="inicio">
+    <h2>¡Bienvenido explorador del conocimiento!</h2>
+    <p>
+      Este espacio está diseñado para estudiantes de grados sexto a once. 
+      Explora los ecosistemas, aprende sobre la energía, el cuerpo humano y descubre cómo puedes cuidar nuestro planeta con ayuda de la ciencia.
+    </p>
+    <div class="botones">
+      <input type="text" id="search" placeholder="🔍 Buscar recursos...">
+      <button onclick="buscar()">Buscar</button>
+      <button onclick="alert('Selecciona tu rol: Docente, Estudiante o Padre de familia.')">🔐 Iniciar sesión</button>
+    </div>
+  </section>
+
+  <section id="categorias">
+    <h2>📂 Categorías</h2>
+    <div class="categorias">
+      <div class="categoria">
+        <h3>🌿 Mi entorno vivo</h3>
+        <p>Explora la biodiversidad y la vida que te rodea.</p>
+      </div>
+      <div class="categoria">
+        <h3>💧 Mi entorno físico</h3>
+        <p>Conoce la energía, la materia y los fenómenos naturales.</p>
+      </div>
+      <div class="categoria">
+        <h3>🧬 Mi entorno y yo</h3>
+        <p>Descubre cómo funciona tu cuerpo y cuida tu salud.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="retro">
+    <h2>⭐ Retroalimentación y Evaluación</h2>
+    <p>Tu opinión es muy importante. Califica los recursos y deja tus comentarios para ayudar a mejorar continuamente este repositorio.</p>
+    <div class="rating" id="rating">
+      <span onclick="setRating(1)">★</span>
+      <span onclick="setRating(2)">★</span>
+      <span onclick="setRating(3)">★</span>
+      <span onclick="setRating(4)">★</span>
+      <span onclick="setRating(5)">★</span>
+    </div>
+    <textarea id="comentario" rows="4" placeholder="💬 Escribe tu comentario aquí..."></textarea><br>
+    <button onclick="enviarRetro()">Enviar Retroalimentación</button>
+    <p id="gracias" style="display:none; color:green; font-weight:bold;">¡Gracias por tu aporte! 🌟</p>
+  </section>
+
+  <footer>
+    <p><b>Recibe más información:</b></p>
+    <p>📞 <span>Celulares:</span> 3208432867 - 3143920391</p>
+    <p>📧 <span>Correo:</span> repositoriorecursosdigitalesciencias@gmail.com</p>
+    <p>© 2025 EXPLORANDO MI ENTORNO | Repositorio de Ciencias Naturales</p>
+  </footer>
+
+  <script>
+    function setRating(num) {
+      const stars = document.querySelectorAll('#rating span');
+      stars.forEach((star, index) => {
+        if(index < num) star.classList.add('active');
+        else star.classList.remove('active');
+      });
+    }
+
+    function enviarRetro() {
+      document.getElementById('gracias').style.display = 'block';
+      document.getElementById('comentario').value = '';
+      setTimeout(() => { document.getElementById('gracias').style.display = 'none'; }, 4000);
+    }
+
+    function buscar() {
+      const term = document.getElementById('search').value;
+      alert('Buscando recursos relacionados con: ' + term);
+    }
+  </script>
+
+</body>
+</html>
